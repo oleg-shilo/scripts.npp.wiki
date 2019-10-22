@@ -1,2 +1,3 @@
 Welcome to the scripts.npp wiki!
-<work in progress>
+
+[Scintilla Documentation](https://www.scintilla.org/ScintillaDoc.html)
