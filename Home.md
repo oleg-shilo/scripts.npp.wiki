@@ -13,6 +13,15 @@ The plugin architecture is based on two major sub-systems.
 Additional documentation
 - [Scintilla Documentation](https://www.scintilla.org/ScintillaDoc)
 
+# Functionality
+* An automation script can use any functionality exposed by the editor hosting interface.
+  * Complete Scintilla API
+  * Adding Notepad++ menu items
+  * Adddding Notepad++ toolbar items
+  * Create custom WinForm based panels
+* An automation script can implement any complex business logic allowed by canonical C# syntax.
+
+
 # Installation
 You can install the plugin from the _Plugins Admin_ panel. It will be there under the name "NppScripts". 
 
@@ -23,6 +32,31 @@ The easiest way of exploring the plugin functionality is to brows the samples li
 
 ![](https://raw.githubusercontent.com/oleg-shilo/scripts.npp/master/src/wiki_images/samples.png)
 
+You can create a new automation script by create a new script:
+
+![](https://raw.githubusercontent.com/oleg-shilo/scripts.npp/master/src/wiki_images/create_new.png)
+
+--- 
+
+When implementing your scripts you have a few API options:
+- You can use one of the `IScintillaGateway` methods scrupulously provided by the NotepadPlusPlusPluginPack.Net environment. in most of the case the name of the method will be the name of the Scintilla or Notepad++ message:
+
+  ```C#
+  var path = Npp.Editor.GetFilePath();
+  Npp.Document.ReplaceSel(path);
+  ```
+- Though if for whatever reason you prefer more traditional plugin model by sending Windows messages to the editor or Scintilla document you can rely on low level Win32 API:
+  ```C#
+  string path;
+  Npp.Editor.SendMessage(NppMsg.NPPM_GETFILENAME, 0, out path);
+  
+  fixed (byte* textPtr = text.ToBytes())
+  {
+      Npp.Document.SendMessage(scintilla, SciMsg.SCI_REPLACESEL, Unused, (IntPtr)textPtr);
+  }
+  ```
+
+ 
 --- 
 -- This document is still under construction --
   
