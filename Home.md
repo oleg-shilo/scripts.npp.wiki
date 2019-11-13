@@ -1,4 +1,4 @@
-# Scripts.NPP
+# Npp Scripts - Notepad++ Automation Scripts
 
 _A Notepad++ plugin for automating Notepad++ operations with C#-based scripting._
 
@@ -12,6 +12,16 @@ The plugin architecture is based on two major sub-systems.
 
 Additional documentation
 - [Scintilla Documentation](https://www.scintilla.org/ScintillaDoc)
+
+# Installation
+You can install the plugin from the _Plugins Admin_ panel. It will be there under the name "NppScripts". 
+
+If for whatever reason the plugin is not available there you can always install it manually from the package found in [Releases](https://github.com/oleg-shilo/scripts.npp/releases) page. Just unpack the content of the NppScripts.zip in the Notepad++ plugin directory and you are done.
+
+# Usage
+The easiest way of exploring the plugin functionality is to brows the samples library. You can access via Script Manager from Notepad++ menu: 'Plugins'->'Automation Scripts'->'Script Manager'. The names of the scripts reflect their nature. You can run the selected script and see its effect. You can modify the script and run it without immediately.
+
+![](https://raw.githubusercontent.com/oleg-shilo/scripts.npp/master/src/wiki_images/samples.png)
 
 --- 
 -- This document is still under construction --
