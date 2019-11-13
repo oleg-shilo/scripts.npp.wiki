@@ -1,4 +1,4 @@
-# Npp Scripts - Notepad++ Automation Scripts
+# NppScripts - Notepad++ Automation Scripts
 
 _A Notepad++ plugin for automating Notepad++ operations with C#-based scripting._
 
@@ -39,7 +39,7 @@ You can create a new automation script by create a new script:
 --- 
 
 When implementing your scripts you have a few API options:
-- You can use one of the `IScintillaGateway` methods scrupulously provided by the NotepadPlusPlusPluginPack.Net environment. in most of the case the name of the method will be the name of the Scintilla or Notepad++ message:
+- You can use one of the [`IScintillaGateway`](https://github.com/oleg-shilo/scripts.npp/blob/master/src/NppPlugin.Host/PluginInfrastructure/IScintillaGateway.cs) methods scrupulously provided by the NotepadPlusPlusPluginPack.Net environment. in most of the case the name of the method will be the name of the Scintilla or Notepad++ message:
 
   ```C#
   var path = Npp.Editor.GetFilePath();
@@ -55,8 +55,11 @@ When implementing your scripts you have a few API options:
       Npp.Document.SendMessage(scintilla, SciMsg.SCI_REPLACESEL, Unused, (IntPtr)textPtr);
   }
   ```
+# _Hints and Tips_
 
+When it comes to editing the scripts you can use Notepad++. Of course :o)
+But if you want to make your development experience core consistent with a typical IDE experience it is recommended you install [CS-Script plugin](https://github.com/oleg-shilo/cs-script.npp/), which allows brings proper intellisense and other typical IDE features. But what is even more important is that with CS-Script plugin you can use a canonical "Go to Definition" (F12) to explore the whole API directly in Notepad++.   
  
---- 
--- This document is still under construction --
-  
+Alternatively you can always edit your scripts with Visual Studio. Just select the script in the Script Manager and press the "Open with Visual Studio" button at the bottom toolbar:
+
+![](https://raw.githubusercontent.com/oleg-shilo/scripts.npp/master/src/wiki_images/vs.png)
